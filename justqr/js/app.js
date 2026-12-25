@@ -36,6 +36,13 @@ function showStatus(message) {
   }, 3500);
 }
 
+function rememberFirstUse() {
+  document.documentElement.classList.add("has-used");
+  try {
+    localStorage.setItem("justqr-used", "true");
+  } catch { }
+}
+
 function showResult(value) {
   scanner.stop();
   elements.previewWrap.hidden = true;
@@ -108,6 +115,7 @@ window.addEventListener("storage", (event) => {
 });
 
 elements.scanButton.addEventListener("click", async () => {
+  rememberFirstUse();
   elements.scanButton.disabled = true;
   try {
     await scanner.start(showResult);
@@ -159,6 +167,7 @@ elements.cameraChoice.addEventListener("change", async (event) => {
 elements.photoInput.addEventListener("change", async (event) => {
   const file = event.target.files?.[0];
   if (!file) return;
+  rememberFirstUse();
 
   try {
     const result = await decodeImage(file);

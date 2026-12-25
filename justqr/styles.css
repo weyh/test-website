@@ -557,6 +557,10 @@ select {
   display: none;
 }
 
+.has-used .intro {
+  display: none;
+}
+
 @media (max-width: 34rem) {
   .app-shell {
     width: min(100% - 1.25rem, 48rem);
