@@ -523,22 +523,22 @@ select {
 
 @media (max-width: 38rem) {
   .top-bar {
-    align-items: flex-start;
-    flex-direction: column;
-    padding-block: 0.75rem;
+    align-items: center;
+    gap: 0.5rem;
+    padding-inline: 0.75rem;
   }
 
   .header-controls {
-    width: 100%;
-    justify-content: space-between;
+    flex: none;
+    gap: 0.4rem;
   }
 
   .preference-control {
-    flex: 1;
+    flex: none;
   }
 
   .preference-control select {
-    min-width: 0;
+    min-width: 5.25rem;
   }
 }
 
