@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f7f7ff" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="justqr" />
+
+    <meta name="description" content="Scan QR codes privately on your device." />
+    <title>justqr</title>
+
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" href="./icons/icon-source.png" type="image/png" />
+    <link rel="apple-touch-icon" href="./icons/icon-source.png" />
+
+    <script>
+      (() => {
+        const preferredLanguages =
+          Array.isArray(navigator.languages) && navigator.languages.length
+            ? navigator.languages
+            : [navigator.language || "en"];
+
+        let selectedLanguage =
+          preferredLanguages
+            .map((value) => String(value).toLowerCase().split("-")[0])
+            .find((value) => value === "hu" || value === "en") || "en";
+
+        try {
+          const savedLanguage = localStorage.getItem("justqr-language");
+          if (savedLanguage === "en" || savedLanguage === "hu")
+            selectedLanguage = savedLanguage;
+
+          const savedTheme = localStorage.getItem("justqr-theme");
+
+          if (savedTheme === "light" || savedTheme === "dark")
+            document.querySelector('meta[name="color-scheme"]').content = savedTheme;
+        } catch { }
+
+        document.documentElement.lang = selectedLanguage;
+      })();
+    </script>
+
+    <link rel="stylesheet" href="./styles.css" />
+    <script type="module" src="./js/app.js"></script>
+  </head>
+  <body>
+    <header class="top-bar">
+      <a class="brand" href="./" data-i18n-aria="home"><img class="brand-mark" src="./icons/icon-source.png" alt=""
+          width="40" height="40" />justqr</a>
+      <div class="header-controls">
+        <label class="preference-control" for="language-choice"><select id="language-choice"
+            data-i18n-aria="languageLabel">
+            <option value="en">English</option>
+            <option value="hu">Magyar</option>
+          </select></label>
+        <button class="theme-button" id="theme-button" type="button">
+          <svg id="sun-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path
+              d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" />
+          </svg><svg id="moon-icon" viewBox="0 0 24 24" aria-hidden="true" hidden>
+            <path d="M20.2 15.3A8.5 8.5 0 0 1 8.7 3.8 8.6 8.6 0 1 0 20.2 15.3Z" />
+          </svg><span class="visually-hidden" id="theme-action">Use dark theme</span>
+        </button>
+      </div>
+    </header>
+    <main id="main-content" class="app-shell">
+      <section class="intro" aria-labelledby="page-title">
+        <p class="eyebrow" data-i18n="eyebrow">PRIVATE QR SCANNER</p>
+        <h1 id="page-title" data-i18n="title">Scan a QR code</h1>
+        <p class="lede" data-i18n="intro">
+          Point your camera at a QR code or choose a photo. Everything is
+          decoded on this device.
+        </p>
+      </section>
+
+      <section class="scanner-card" data-i18n-aria="scannerLabel">
+        <div class="preview-wrap" id="preview-wrap" hidden>
+          <video id="camera-preview" autoplay muted playsinline width="640" height="480"
+            aria-label="Camera preview. Point the camera at a QR code."></video>
+          <div class="scan-frame" aria-hidden="true"></div>
+        </div>
+
+        <div class="empty-preview" id="empty-preview" aria-hidden="true">
+          <div class="qr-illustration"><i></i><i></i><i></i><b></b></div>
+        </div>
+
+        <p class="scan-hint" id="scan-hint" data-i18n="hint">
+          Your camera starts only when you choose Scan.
+        </p>
+
+        <div class="actions">
+          <button class="button primary" id="scan-button" type="button" data-i18n="scan">
+            Scan QR code
+          </button>
+          <button class="button secondary" id="stop-button" type="button" hidden data-i18n="stop">
+            Stop scanning
+          </button>
+          <label class="button outlined file-button" for="photo-input" data-i18n="photo">Choose a photo</label>
+          <input id="photo-input" class="visually-hidden" type="file" accept="image/*"
+            aria-label="Choose a photo containing a QR code" />
+        </div>
+
+        <label id="camera-choice-label" class="camera-choice" for="camera-choice" hidden><span
+            data-i18n="camera">Camera</span><select id="camera-choice"></select></label>
+      </section>
+      <section class="result-card" id="result-card" aria-labelledby="result-heading" hidden>
+        <div class="result-heading-row">
+          <div>
+            <p class="eyebrow" data-i18n="resultLabel">QR CODE CONTENT</p>
+            <h2 id="result-heading" tabindex="-1" data-i18n="resultTitle">
+              Result
+            </h2>
+          </div>
+          <span class="result-icon" aria-hidden="true">✓</span>
+        </div>
+
+        <p id="result-host" class="result-host" hidden></p>
+
+        <pre id="result-text" class="result-text"></pre>
+
+        <div class="actions result-actions">
+          <button class="button primary" id="copy-button" type="button" data-i18n="copy">
+            Copy</button><a class="button secondary" id="open-link" target="_blank" rel="noopener noreferrer" hidden
+            data-i18n="open">Open link</a><button class="button outlined" id="again-button" type="button"
+            data-i18n="again">
+            Scan again
+          </button>
+        </div>
+
+        <p class="safety-note" data-i18n="safety">
+          Check the destination before opening it. Links are never opened
+          automatically.
+        </p>
+      </section>
+      <section class="install-card" aria-labelledby="install-title">
+        <div>
+          <p class="eyebrow" data-i18n="offlineLabel">READY WHEN YOU NEED IT</p>
+          <h2 id="install-title" data-i18n="installTitle">Install justqr</h2>
+          <p data-i18n="installText">
+            Add it to your home screen for quick access. The app shell works
+            offline after the first successful load.
+          </p>
+        </div>
+
+        <button class="button outlined install-button" id="install-button" type="button" hidden data-i18n="install">
+          Install
+        </button>
+        <p class="install-help" id="install-help" data-i18n="installHelp">
+          On iPhone or iPad: open in Safari, tap Share, then Add to Home Screen.
+        </p>
+      </section>
+      <p class="privacy-line" data-i18n="privacy">
+        No accounts, ads, analytics, or scan history. Your scans stay on this
+        device.
+      </p>
+    </main>
+    <footer class="footer">
+      <span>justqr</span><span data-i18n="footer">Private by design</span>
+    </footer>
+    <div class="snackbar" id="status" role="status" aria-live="polite" aria-atomic="true"></div>
+  </body>
+</html>

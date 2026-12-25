@@ -1,0 +1,13 @@
+{
+  "id": "./",
+  "name": "justqr",
+  "short_name": "justqr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f7f7ff",
+  "theme_color": "#f7f7ff",
+  "icons": [
+    {"src":"./icons/icon-source.png","sizes":"512x512","type":"image/png","purpose":"any"}
+  ]
+}
