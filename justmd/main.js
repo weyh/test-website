@@ -2,11 +2,10 @@ const STORAGE_NAME = "md";
 const DONE_TYPING_INTERVAL = 750;
 
 let typingTimer = null;
-const converter = new showdown.Converter();
 
 document.addEventListener("DOMContentLoaded", () => {
-    const textarea = document.querySelector("textarea");
-    const markdownDisplay = document.querySelector("#md");
+    const textarea = document.getElementById("md-input");
+    const markdownDisplay = document.getElementById("md");
 
     function doneTyping() {
         localStorage.setItem(STORAGE_NAME, textarea.value);
@@ -20,9 +19,9 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
     textarea.addEventListener("keyup", _ => {
-        markdownDisplay.innerHTML = converter.makeHtml(textarea.value);
+        markdownDisplay.innerHTML = marked.parse(textarea.value);
     });
 
     textarea.value = localStorage.getItem(STORAGE_NAME);
-    markdownDisplay.innerHTML = converter.makeHtml(textarea.value);
+    markdownDisplay.innerHTML = marked.parse(textarea.value);
 });
