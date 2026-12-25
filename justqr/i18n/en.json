@@ -25,8 +25,6 @@
   "installText": "Add it to your home screen for quick access. The app shell works offline after the first successful load.",
   "install": "Install",
   "installHelp": "iPhone or iPad: open in Safari, tap Share, then Add to Home Screen. Other browsers: use the browser menu to install or add to the home screen.",
-  "privacy": "No accounts, ads, analytics, or scan history. Your scans stay on this device.",
-  "footer": "Private by design",
   "scanning": "Camera ready. Point it at a QR code.",
   "cameraError": "Could not start the camera. Check permission or choose a photo instead.",
   "noCamera": "No camera was found on this device.",

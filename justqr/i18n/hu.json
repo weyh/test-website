@@ -25,8 +25,6 @@
   "installText": "Add a kezdőképernyőhöz a gyors elérésért. Az alkalmazás első sikeres betöltés után offline is működik.",
   "install": "Telepítés",
   "installHelp": "iPhone-on vagy iPaden: nyisd meg Safariban, koppints a Megosztásra, majd a Főképernyőhöz adásra. Más böngészőben használd a menüt a telepítéshez vagy a kezdőképernyőhöz adáshoz.",
-  "privacy": "Nincs fiók, reklám, analitika vagy beolvasási előzmény. A beolvasott adatok ezen az eszközön maradnak.",
-  "footer": "Privát működésre tervezve",
   "scanning": "A kamera készen áll. Irányítsd a QR-kódra.",
   "cameraError": "A kamera nem indítható el. Ellenőrizd az engedélyt, vagy válassz egy fotót.",
   "noCamera": "Nem található kamera ezen az eszközön.",

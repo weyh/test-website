@@ -467,24 +467,6 @@ select {
   font-size: 0.9rem;
 }
 
-.privacy-line {
-  margin: 1.6rem 0.25rem 0;
-  color: var(--on-surface-muted);
-  font-size: 0.9rem;
-  text-align: center;
-}
-
-.footer {
-  min-height: 4rem;
-  border-top: 1px solid var(--outline-soft);
-  padding: 1rem max(1.25rem, calc((100% - 62rem) / 2));
-  display: flex;
-  justify-content: space-between;
-  gap: 1rem;
-  color: var(--on-surface-muted);
-  font-size: 0.9rem;
-}
-
 .snackbar {
   position: fixed;
   z-index: 5;
@@ -576,9 +558,6 @@ select {
     align-items: flex-start;
   }
 
-  .footer {
-    padding-inline: 1rem;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
