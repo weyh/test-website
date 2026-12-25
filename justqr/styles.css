@@ -522,6 +522,11 @@ select {
 }
 
 @media (max-width: 38rem) {
+  .preview-wrap {
+    aspect-ratio: 3 / 4;
+    max-height: 72vh;
+  }
+
   .top-bar {
     align-items: center;
     gap: 0.5rem;
@@ -540,6 +545,16 @@ select {
   .preference-control select {
     min-width: 5.25rem;
   }
+}
+
+@media (display-mode: standalone) {
+  .install-card {
+    display: none;
+  }
+}
+
+.is-installed .install-card {
+  display: none;
 }
 
 @media (max-width: 34rem) {

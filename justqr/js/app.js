@@ -6,6 +6,13 @@ import { initializeTheme } from "./theme.js";
 
 await ready;
 
+if (
+  window.matchMedia("(display-mode: standalone)").matches ||
+  navigator.standalone === true
+) {
+  document.documentElement.classList.add("is-installed");
+}
+
 const scanner = new CameraScanner(elements.cameraPreview, elements.cameraChoice);
 let toastTimer;
 
@@ -35,6 +42,7 @@ function showResult(value) {
   elements.emptyPreview.hidden = true;
   elements.scanButton.hidden = true;
   elements.stopButton.hidden = true;
+  elements.scannerCard.hidden = true;
   elements.resultCard.hidden = false;
   elements.resultText.textContent = value;
 
@@ -51,11 +59,12 @@ function showResult(value) {
   else elements.openLink.removeAttribute("href");
 
   showStatus(getTranslation("found"));
-  elements.resultHeading.focus({ preventScroll: true });
+  elements.resultHeading.focus();
 }
 
 function resetResult() {
   elements.resultCard.hidden = true;
+  elements.scannerCard.hidden = false;
   elements.previewWrap.hidden = true;
   elements.emptyPreview.hidden = false;
   elements.scanButton.hidden = false;
