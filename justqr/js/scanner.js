@@ -1,4 +1,3 @@
-import { getTranslation } from "./i18n.js";
 let decoderReady;
 
 function loadDecoder() {
@@ -62,17 +61,15 @@ function bitmapFromFile(file) {
 }
 
 export class CameraScanner {
-  constructor(video, select) {
+  constructor(video) {
     this.video = video;
-    this.select = select;
     this.stream = null;
     this.frame = 0;
     this.onResult = null;
-    this.devices = [];
     this.lastScan = 0;
   }
 
-  async start(onResult, deviceId) {
+  async start(onResult) {
     this.stop();
     this.onResult = onResult;
 
@@ -81,30 +78,12 @@ export class CameraScanner {
 
     const constraints = {
       audio: false,
-      video: deviceId
-        ? { deviceId: { exact: deviceId } }
-        : { facingMode: { ideal: "environment" } },
+      video: { facingMode: { ideal: "environment" } },
     };
 
     this.stream = await navigator.mediaDevices.getUserMedia(constraints);
     this.video.srcObject = this.stream;
     await this.video.play();
-
-    this.devices = (await navigator.mediaDevices.enumerateDevices()).filter(
-      (device) => device.kind === "videoinput",
-    );
-
-    this.select.replaceChildren(
-      ...this.devices.map((device, index) => {
-        const option = document.createElement("option");
-        option.value = device.deviceId;
-        option.textContent =
-          device.label ||
-          getTranslation("cameraNumber").replace("{number}", String(index + 1));
-        if (device.deviceId === deviceId) option.selected = true;
-        return option;
-      }),
-    );
 
     this.lastScan = 0;
     this.frame = requestAnimationFrame(() => this.scanFrame());

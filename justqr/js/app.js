@@ -13,7 +13,7 @@ if (
   document.documentElement.classList.add("is-installed");
 }
 
-const scanner = new CameraScanner(elements.cameraPreview, elements.cameraChoice);
+const scanner = new CameraScanner(elements.cameraPreview);
 let toastTimer;
 
 function renderTranslations() {
@@ -122,7 +122,6 @@ elements.scanButton.addEventListener("click", async () => {
     elements.previewWrap.hidden = false;
     elements.emptyPreview.hidden = true;
     elements.stopButton.hidden = false;
-    elements.cameraChoiceLabel.hidden = scanner.devices.length < 2;
     showStatus(getTranslation("scanning"));
   } catch (error) {
     scanner.stop();
@@ -152,15 +151,6 @@ elements.copyButton.addEventListener("click", async () => {
     showStatus(getTranslation("copied"));
   } catch {
     showStatus(getTranslation("copyFailed"));
-  }
-});
-
-elements.cameraChoice.addEventListener("change", async (event) => {
-  try {
-    await scanner.start(scanner.onResult, event.target.value);
-  } catch (error) {
-    scanner.stop();
-    showCameraError(error);
   }
 });
 

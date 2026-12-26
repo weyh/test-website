@@ -6,7 +6,7 @@ justqr is a small installable QR reader for GitHub Pages. It supports English an
 
 - Static HTML, CSS and vanilla JavaScript; no build step or runtime network dependency.
 - Locally vendored jsQR decoder (`vendor/jsQR.js`, Apache License 2.0).
-- Camera access begins only after pressing **Scan QR code**. The app prefers the rear camera and offers a camera selector when multiple cameras are available.
+- Camera access begins only after pressing **Scan QR code**. The app asks the browser to prefer the rear camera.
 - Select a photo to decode it on-device.
 - Displays QR data as text. It offers **Open link** only for `http:` and `https:` URLs and opens them in a new tab after the user activates the link.
 - English and Hungarian are selected automatically from browser language preferences. Other languages fall back to English.

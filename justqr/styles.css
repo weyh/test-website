@@ -47,6 +47,9 @@
   :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .brand-mark {
     filter: invert(1);
   }
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .qr-illustration {
+    filter: invert(1);
+  }
 }
 
 :root:has(> head > meta[name="color-scheme"][content="dark"]) {
@@ -67,6 +70,9 @@
 }
 
 :root:has(> head > meta[name="color-scheme"][content="dark"]) .brand-mark {
+  filter: invert(1);
+}
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .qr-illustration {
   filter: invert(1);
 }
 
@@ -262,53 +268,9 @@ h2 {
 }
 
 .qr-illustration {
-  position: relative;
   width: 8.5rem;
-  aspect-ratio: 1;
-  border: 5px solid var(--primary);
-  border-radius: 1.2rem;
-  opacity: 0.85;
-  background:
-    repeating-linear-gradient(90deg,
-      transparent 0 12px,
-      var(--primary) 12px 17px,
-      transparent 17px 26px),
-    repeating-linear-gradient(0deg,
-      transparent 0 14px,
-      var(--primary) 14px 19px,
-      transparent 19px 28px);
-  background-blend-mode: screen;
-}
-
-.qr-illustration i {
-  position: absolute;
-  width: 2rem;
-  height: 2rem;
-  border: 5px solid var(--primary);
-  background: var(--surface-container);
-  border-radius: 0.5rem;
-  top: 7px;
-  left: 7px;
-}
-
-.qr-illustration i:nth-child(2) {
-  left: auto;
-  right: 7px;
-}
-
-.qr-illustration i:nth-child(3) {
-  top: auto;
-  bottom: 7px;
-}
-
-.qr-illustration b {
-  position: absolute;
-  width: 1.1rem;
-  height: 1.1rem;
-  background: var(--primary);
-  right: 1.4rem;
-  bottom: 1.25rem;
-  border-radius: 0.2rem;
+  height: 8.5rem;
+  object-fit: contain;
 }
 
 .scan-hint {
@@ -376,14 +338,6 @@ h2 {
 :focus-visible {
   outline: 3px solid var(--primary);
   outline-offset: 3px;
-}
-
-.camera-choice {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  margin-top: 1.25rem;
-  color: var(--on-surface-muted);
 }
 
 select {

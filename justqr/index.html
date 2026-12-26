@@ -49,7 +49,7 @@
   </head>
   <body>
     <header class="top-bar">
-      <a class="brand" href="./" data-i18n-aria="home"><img class="brand-mark" src="./icons/icon-source.png" alt=""
+      <a class="brand" href="./" data-i18n-aria="home"><img class="brand-mark" src="./icons/icon-source.svg" alt=""
           width="40" height="40" />justqr</a>
       <div class="header-controls">
         <label class="preference-control" for="language-choice"><select id="language-choice"
@@ -86,7 +86,7 @@
         </div>
 
         <div class="empty-preview" id="empty-preview" aria-hidden="true">
-          <div class="qr-illustration"><i></i><i></i><i></i><b></b></div>
+          <img class="qr-illustration" src="./icons/icon-source.svg" alt="" />
         </div>
 
         <p class="scan-hint" id="scan-hint" data-i18n="hint">
@@ -105,8 +105,6 @@
             aria-label="Choose a photo containing a QR code" />
         </div>
 
-        <label id="camera-choice-label" class="camera-choice" for="camera-choice" hidden><span
-            data-i18n="camera">Camera</span><select id="camera-choice"></select></label>
       </section>
       <section class="result-card" id="result-card" aria-labelledby="result-heading" hidden>
         <div class="result-heading-row">

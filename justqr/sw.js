@@ -1,4 +1,4 @@
-const CACHE = "justqr-shell-v3";
+const CACHE = "justqr-shell-v5";
 const SHELL = [
   "./",
   "./index.html",
@@ -14,6 +14,7 @@ const SHELL = [
   "./js/scanner.js",
   "./vendor/jsQR.js",
   "./icons/icon-source.png",
+  "./icons/icon-source.svg",
 ];
 
 self.addEventListener("install", (event) => {

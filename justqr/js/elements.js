@@ -1,7 +1,5 @@
 export const elements = {
   againButton: document.getElementById("again-button"),
-  cameraChoice: document.getElementById("camera-choice"),
-  cameraChoiceLabel: document.getElementById("camera-choice-label"),
   cameraPreview: document.getElementById("camera-preview"),
   copyButton: document.getElementById("copy-button"),
   emptyPreview: document.getElementById("empty-preview"),
