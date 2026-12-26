@@ -47,6 +47,7 @@ function rememberFirstUse() {
 
 function showResult(value) {
   scanner.stop();
+  document.documentElement.classList.remove("is-scanning");
   elements.previewWrap.hidden = true;
   elements.emptyPreview.hidden = true;
   elements.scanButton.hidden = true;
@@ -72,6 +73,7 @@ function showResult(value) {
 }
 
 function resetResult() {
+  document.documentElement.classList.remove("is-scanning");
   elements.resultCard.hidden = true;
   elements.scannerCard.hidden = false;
   elements.previewWrap.hidden = true;
@@ -121,12 +123,17 @@ elements.scanButton.addEventListener("click", async () => {
   elements.scanButton.disabled = true;
   try {
     await scanner.start(showResult);
+    document.documentElement.classList.add("is-scanning");
     elements.previewWrap.hidden = false;
     elements.emptyPreview.hidden = true;
+    elements.scanButton.hidden = true;
     elements.stopButton.hidden = false;
+    elements.scanHint.textContent = getTranslation("scanning");
     showStatus(getTranslation("scanning"));
   } catch (error) {
     scanner.stop();
+    document.documentElement.classList.remove("is-scanning");
+    elements.scanHint.textContent = getTranslation("hint");
     showCameraError(error);
   } finally {
     elements.scanButton.disabled = false;
@@ -135,9 +142,12 @@ elements.scanButton.addEventListener("click", async () => {
 
 elements.stopButton.addEventListener("click", () => {
   scanner.stop();
+  document.documentElement.classList.remove("is-scanning");
   elements.previewWrap.hidden = true;
   elements.emptyPreview.hidden = false;
+  elements.scanHint.textContent = getTranslation("hint");
   elements.stopButton.hidden = true;
+  elements.scanButton.hidden = false;
   elements.scanButton.focus();
   showStatus(getTranslation("stopped"));
 });
@@ -178,8 +188,10 @@ if ("serviceWorker" in navigator && location.protocol !== "file:") {
 document.addEventListener("visibilitychange", () => {
   if (!document.hidden || !scanner.stream) return;
   scanner.stop();
+  document.documentElement.classList.remove("is-scanning");
   elements.previewWrap.hidden = true;
   elements.emptyPreview.hidden = false;
+  elements.scanHint.textContent = getTranslation("hint");
   elements.stopButton.hidden = true;
   elements.scanButton.hidden = false;
   showStatus(getTranslation("hidden"));

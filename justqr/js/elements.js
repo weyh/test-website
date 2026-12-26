@@ -14,6 +14,7 @@ export const elements = {
   resultHost: document.getElementById("result-host"),
   resultText: document.getElementById("result-text"),
   scanButton: document.getElementById("scan-button"),
+  scanHint: document.getElementById("scan-hint"),
   scannerCard: document.querySelector(".scanner-card"),
   scannerStatus: document.getElementById("status"),
   stopButton: document.getElementById("stop-button"),
