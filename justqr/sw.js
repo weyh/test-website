@@ -1,4 +1,6 @@
-const CACHE = "justqr-shell-v5";
+importScripts("./js/version.js");
+
+const CACHE = `justqr-shell-v${self.JUSTQR_VERSION}`;
 const SHELL = [
   "./",
   "./index.html",
@@ -8,6 +10,7 @@ const SHELL = [
   "./js/elements.js",
   "./js/install.js",
   "./js/theme.js",
+  "./js/version.js",
   "./js/i18n.js",
   "./i18n/en.json",
   "./i18n/hu.json",

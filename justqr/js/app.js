@@ -3,6 +3,7 @@ import { initializeInstall } from "./install.js";
 import { language, ready, setLanguage, getTranslation } from "./i18n.js";
 import { CameraScanner, decodeImage } from "./scanner.js";
 import { initializeTheme } from "./theme.js";
+import "./version.js";
 
 await ready;
 
@@ -14,6 +15,7 @@ if (
 }
 
 const scanner = new CameraScanner(elements.cameraPreview);
+document.getElementById("app-version").textContent = `v${globalThis.JUSTQR_VERSION}`;
 let toastTimer;
 
 function renderTranslations() {
