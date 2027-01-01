@@ -1,1 +1,1 @@
-globalThis.JUSTQR_VERSION = 6;
+globalThis.JUSTQR_VERSION = 7;

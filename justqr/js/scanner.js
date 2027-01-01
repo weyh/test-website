@@ -90,7 +90,10 @@ export class CameraScanner {
   }
 
   async scanFrame() {
-    if (!this.stream || this.video.readyState < 2) {
+    const stream = this.stream;
+    if (!stream) return;
+
+    if (this.video.readyState < 2) {
       this.frame = requestAnimationFrame(() => this.scanFrame());
       return;
     }
@@ -117,6 +120,8 @@ export class CameraScanner {
 
       try {
         const decode = await loadDecoder();
+        if (this.stream !== stream) return;
+
         const pixels = context.getImageData(0, 0, width, height);
 
         const result = decode(pixels.data, width, height, {
@@ -132,7 +137,8 @@ export class CameraScanner {
       } catch { }
     }
 
-    this.frame = requestAnimationFrame(() => this.scanFrame());
+    if (this.stream === stream)
+      this.frame = requestAnimationFrame(() => this.scanFrame());
   }
 
   stop() {
